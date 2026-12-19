@@ -8,7 +8,9 @@ DynR<sup>2</sup> adapts both the representation and the length of intermediate r
 
 Explicit reasoning appends greedily selected token embeddings; latent reasoning appends probability-weighted top-k token embeddings. Both extend the same accumulated trajectory. Response-side LoRA adapts the continued computation while keeping history encoding and the initial direct predictor fixed.
 
-![Method overview](assets/method.png)
+[![Figure 2. DynR² preserves the reasoning state, selects an action with Rule or Value, and either decodes or continues for one block.](assets/method.png)](assets/method.pdf)
+
+**Figure 2.** Panel (a) shows the state retained during the answer query. Panel (b) shows two alternative controllers. Rule uses entropy and the change in the first-code distribution. Value chooses the action with the largest predicted ranking gain after subtracting the latency penalty. In the example shown, only explicit continuation has a positive net gain. Panel (c) shows how either continuation updates the shared state before the next decision.
 
 ## Setup
 
